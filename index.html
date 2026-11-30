@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات ومواضيع البكالوريا — المدرس محمد اليونس</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: #111827;
+      --card: #182235;
+      --card-2: #1f2b42;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --warn: #fbbf24;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(34, 197, 94, 0.08));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 6px 0 4px;
+      font-size: 21px;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 13.5px;
+    }
+
+    .branch-switch {
+      display: flex;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .branch-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+
+    .branch-btn.active {
+      background: var(--accent);
+      color: #05111f;
+    }
+
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      nav.tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 13.5px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--accent); color: #05111f; }
+    .btn-green { background: var(--green); color: #051b0c; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
+    .topic-meta {
+      font-size: 12px;
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .topic-en {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 15px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .topic-ar {
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .vocab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vocab-en {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .vocab-ar {
+      font-size: 14px;
+      color: #f8fafc;
+    }
+
+    .output-box {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-line;
+      font-size: 14.5px;
+      min-height: 64px;
+    }
+
+    .status-note {
+      font-size: 13px;
+      color: var(--warn);
+      margin-bottom: 8px;
+      min-height: 18px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">المدرس محمد اليونس</span>
+        <h1>مفردات ومواضيع البكالوريا</h1>
+        <p class="hero-sub">48 موضوعاً معتمداً مع 1440 مفردة ونطق صوتي ومصحح ذكي.</p>
+      </div>
+      <div class="branch-switch" role="group" aria-label="الفرع">
+        <button type="button" class="branch-btn active" id="btnSci" onclick="setBranch('sci')">العلمي (50)</button>
+        <button type="button" class="branch-btn" id="btnArts" onclick="setBranch('arts')">الأدبي (60)</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+      <button type="button" class="tab-btn" data-tab="topics" onclick="switchTab('topics')">المواضيع (48)</button>
+      <button type="button" class="tab-btn" data-tab="vocab" onclick="switchTab('vocab')">مفردات المواضيع</button>
+      <button type="button" class="tab-btn" data-tab="grader" onclick="switchTab('grader')">المصحح الذكي</button>
+    </nav>
+
+    <!-- 1) الرئيسية -->
+    <section class="panel active" id="panel-home">
+      <div class="grid-2">
+        <div class="card">
+          <h3>المواضيع المعتمدة</h3>
+          <p>24 موضوعاً للعلمي و24 موضوعاً للأدبي مع النماذج والأفكار.</p>
+          <button type="button" class="btn btn-primary" onclick="switchTab('topics')">فتح المواضيع</button>
+        </div>
+
+        <div class="card">
+          <h3>مفردات كل موضوع</h3>
+          <p>30 مفردة لكل موضوع مع المعنى الدقيق والنطق العادي والبطيء.</p>
+          <button type="button" class="btn btn-ghost" onclick="switchTab('vocab')">فتح المفردات</button>
+        </div>
+
+        <div class="card">
+          <h3>المصحح الذكي</h3>
+          <p>تصحيح النصوص والصور بإنصاف وفق سلم الفرع المختار.</p>
+          <button type="button" class="btn btn-green" onclick="switchTab('grader')">بدء التصحيح</button>
+        </div>
+
+        <div class="card">
+          <h3>ملاحظة المنهاج</h3>
+          <p>الوحدات المشتركة: 1، 2، 5، 6، 9، 10. الجمل الشقية والسببية محذوفة.</p>
+          <button type="button" class="btn btn-ghost" onclick="switchTab('topics')">استعراض الوحدات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) المواضيع -->
+    <section class="panel" id="panel-topics">
+      <div class="toolbar">
+        <select id="topicBranchFilter" onchange="renderTopics()" style="max-width: 210px;">
+          <option value="all">جميع المواضيع (48)</option>
+          <option value="sci">الفرع العلمي (24)</option>
+          <option value="arts">الفرع الأدبي (24)</option>
+        </select>
+        <input type="text" id="topicSearch" placeholder="ابحث باسم الموضوع أو رقم الوحدة..." oninput="renderTopics()" style="max-width: 320px;" />
+      </div>
+
+      <div class="grid-2" id="topicsGrid"></div>
+      <div class="output-box" id="topicsOutput">اختر موضوعاً واضغط (النماذج) أو (الأفكار).</div>
+    </section>
+
+    <!-- 3) مفردات المواضيع -->
+    <section class="panel" id="panel-vocab">
+      <div class="toolbar">
+        <select id="vocabTopicSelect" onchange="renderTopicVocab()" style="max-width: 400px;"></select>
+        <input type="text" id="vocabSearch" placeholder="ابحث داخل مفردات الموضوع..." oninput="renderTopicVocab()" style="max-width: 240px;" />
+        <button type="button" class="btn btn-green" onclick="quickVocabTest()">اختبار سريع</button>
+      </div>
+      <div class="output-box" id="vocabQuizBox" style="display:none; margin-top:0; margin-bottom:12px;"></div>
+      <div class="grid-2" id="vocabGrid"></div>
+    </section>
+
+    <!-- 4) المصحح الذكي -->
+    <section class="panel" id="panel-grader">
+      <div class="toolbar">
+        <input type="text" id="essayTitle" placeholder="عنوان الموضوع" oninput="saveDraft()" />
+      </div>
+
+      <div class="toolbar">
+        <label class="btn btn-ghost" for="essayImageInput">
+          قراءة صورة
+          <input type="file" id="essayImageInput" accept="image/*" style="display:none;" onchange="handleImageUpload(this.files[0])" />
+        </label>
+        <button type="button" class="btn btn-ghost" onclick="clearDraft()">مسح النص</button>
+      </div>
+      <div class="status-note" id="ocrStatus"></div>
+
+      <textarea id="essayText" placeholder="Write or paste the essay here..." oninput="saveDraft()"></textarea>
+
+      <div class="toolbar" style="margin-top: 10px;">
+        <button type="button" class="btn btn-primary" onclick="submitGrade()">تصحيح الموضوع</button>
+      </div>
+
+      <div class="output-box" id="graderResult">نتيجة التصحيح ستظهر هنا.</div>
+    </section>
+
+    <footer>المدرس محمد اليونس • تطبيق بكالوريا اللغة الإنكليزية</footer>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://englush.alywnsm724.workers.dev";
+    let currentBranch = "sci";
+    let currentAudio = null;
+
+    const TOPICS = [
+      // ====== الفرع العلمي (24 موضوعاً) ======
+      { id: "s1", branch: "sci", unit: 1, shared: true, en: "Success and Achieving Goals", ar: "النجاح وتحقيق الأهداف" },
+      { id: "s2", branch: "sci", unit: 1, shared: true, en: "A Role Model Who Inspired You", ar: "قدوة ألهمتك في حياتك" },
+      { id: "s3", branch: "sci", unit: 2, shared: true, en: "The Importance of Education", ar: "أهمية التعليم" },
+      { id: "s4", branch: "sci", unit: 2, shared: true, en: "Lifelong Learning and Self-Development", ar: "التعلم مدى الحياة وتطوير الذات" },
+      { id: "s5", branch: "sci", unit: 3, shared: false, en: "Medical Progress and Modern Healthcare", ar: "التقدم الطبي والرعاية الصحية الحديثة" },
+      { id: "s6", branch: "sci", unit: 3, shared: false, en: "Prevention Is Better Than Cure", ar: "الوقاية خير من العلاج" },
+      { id: "s7", branch: "sci", unit: 4, shared: false, en: "Modern Engineering and Smart Cities", ar: "الهندسة الحديثة والمدن الذكية" },
+      { id: "s8", branch: "sci", unit: 4, shared: false, en: "Renewable Energy Sources", ar: "مصادر الطاقة المتجددة" },
+      { id: "s9", branch: "sci", unit: 5, shared: true, en: "Human Rights and Social Justice", ar: "حقوق الإنسان والعدالة الاجتماعية" },
+      { id: "s10", branch: "sci", unit: 5, shared: true, en: "Voluntary Work and Community Service", ar: "العمل التطوعي وخدمة المجتمع" },
+      { id: "s11", branch: "sci", unit: 6, shared: true, en: "Protecting the Environment", ar: "حماية البيئة" },
+      { id: "s12", branch: "sci", unit: 6, shared: true, en: "Fighting Pollution and Climate Change", ar: "مكافحة التلوث والتغير المناخي" },
+      { id: "s13", branch: "sci", unit: 7, shared: false, en: "Artificial Intelligence in Daily Life", ar: "الذكاء الاصطناعي في الحياة اليومية" },
+      { id: "s14", branch: "sci", unit: 7, shared: false, en: "Robots and the Future of Work", ar: "الروبوتات ومستقبل العمل" },
+      { id: "s15", branch: "sci", unit: 8, shared: false, en: "Space Exploration and Astronomy", ar: "استكشاف الفضاء وعلم الفلك" },
+      { id: "s16", branch: "sci", unit: 8, shared: false, en: "Scientific Research and Innovation", ar: "البحث العلمي والابتكار" },
+      { id: "s17", branch: "sci", unit: 9, shared: true, en: "Natural Disasters and Safety Measures", ar: "الكوارث الطبيعية وإجراءات السلامة" },
+      { id: "s18", branch: "sci", unit: 9, shared: true, en: "Emergency Response and Helping Others", ar: "الاستجابة للطوارئ ومساعدة الآخرين" },
+      { id: "s19", branch: "sci", unit: 10, shared: true, en: "Tourism and Cultural Exchange", ar: "السياحة والتبادل الثقافي" },
+      { id: "s20", branch: "sci", unit: 10, shared: true, en: "A Memorable Journey", ar: "رحلة لا تُنسى" },
+      { id: "s21", branch: "sci", unit: 11, shared: false, en: "Water Scarcity and Conservation", ar: "شح المياه والحفاظ عليها" },
+      { id: "s22", branch: "sci", unit: 11, shared: false, en: "Technology in Modern Agriculture", ar: "التكنولوجيا في الزراعة الحديثة" },
+      { id: "s23", branch: "sci", unit: 12, shared: false, en: "Cybersecurity and Safe Internet Use", ar: "الأمن السيبراني والاستخدام الآمن للإنترنت" },
+      { id: "s24", branch: "sci", unit: 12, shared: false, en: "The Impact of Smartphones on Students", ar: "أثر الهواتف الذكية على الطلاب" },
+
+      // ====== الفرع الأدبي (24 موضوعاً) ======
+      { id: "a1", branch: "arts", unit: 1, shared: true, en: "Success and Achieving Goals", ar: "النجاح وتحقيق الأهداف" },
+      { id: "a2", branch: "arts", unit: 1, shared: true, en: "A Role Model Who Inspired You", ar: "قدوة ألهمتك في حياتك" },
+      { id: "a3", branch: "arts", unit: 2, shared: true, en: "The Importance of Education", ar: "أهمية التعليم" },
+      { id: "a4", branch: "arts", unit: 2, shared: true, en: "Lifelong Learning and Self-Development", ar: "التعلم مدى الحياة وتطوير الذات" },
+      { id: "a5", branch: "arts", unit: 3, shared: false, en: "The Value of Reading and Literature", ar: "قيمة القراءة والأدب" },
+      { id: "a6", branch: "arts", unit: 3, shared: false, en: "A Book That Changed Your Perspective", ar: "كتاب غيّر وجهة نظرك" },
+      { id: "a7", branch: "arts", unit: 4, shared: false, en: "Preserving Cultural Heritage", ar: "الحفاظ على التراث الثقافي" },
+      { id: "a8", branch: "arts", unit: 4, shared: false, en: "Historical Landmarks in Syria", ar: "المعالم التاريخية في سورية" },
+      { id: "a9", branch: "arts", unit: 5, shared: true, en: "Human Rights and Social Justice", ar: "حقوق الإنسان والعدالة الاجتماعية" },
+      { id: "a10", branch: "arts", unit: 5, shared: true, en: "Voluntary Work and Community Service", ar: "العمل التطوعي وخدمة المجتمع" },
+      { id: "a11", branch: "arts", unit: 6, shared: true, en: "Protecting the Environment", ar: "حماية البيئة" },
+      { id: "a12", branch: "arts", unit: 6, shared: true, en: "Fighting Pollution and Climate Change", ar: "مكافحة التلوث والتغير المناخي" },
+      { id: "a13", branch: "arts", unit: 7, shared: false, en: "The Role of Media and Journalism", ar: "دور الإعلام والصحافة" },
+      { id: "a14", branch: "arts", unit: 7, shared: false, en: "Fake News and Critical Thinking", ar: "الأخبار الكاذبة والتفكير النقدي" },
+      { id: "a15", branch: "arts", unit: 8, shared: false, en: "Globalization and Local Traditions", ar: "العولمة والتقاليد المحلية" },
+      { id: "a16", branch: "arts", unit: 8, shared: false, en: "The Importance of Learning Foreign Languages", ar: "أهمية تعلم اللغات الأجنبية" },
+      { id: "a17", branch: "arts", unit: 9, shared: true, en: "Natural Disasters and Safety Measures", ar: "الكوارث الطبيعية وإجراءات السلامة" },
+      { id: "a18", branch: "arts", unit: 9, shared: true, en: "Emergency Response and Helping Others", ar: "الاستجابة للطوارئ ومساعدة الآخرين" },
+      { id: "a19", branch: "arts", unit: 10, shared: true, en: "Tourism and Cultural Exchange", ar: "السياحة والتبادل الثقافي" },
+      { id: "a20", branch: "arts", unit: 10, shared: true, en: "A Memorable Journey", ar: "رحلة لا تُنسى" },
+      { id: "a21", branch: "arts", unit: 11, shared: false, en: "Youth and Building the Future", ar: "الشباب وبناء المستقبل" },
+      { id: "a22", branch: "arts", unit: 11, shared: false, en: "Choosing the Right Career", ar: "اختيار المهنة المناسبة" },
+      { id: "a23", branch: "arts", unit: 12, shared: false, en: "Social Media and Human Relationships", ar: "وسائل التواصل والعلاقات الإنسانية" },
+      { id: "a24", branch: "arts", unit: 12, shared: false, en: "The Art of Effective Communication", ar: "فن التواصل الفعّال" }
+    ];
+
+    const TOPIC_VOCAB = {"s1": [["success", "النجاح"], ["achieve", "يحقق"], ["goal", "هدف"], ["ambition", "طموح"], ["determination", "عزيمة / إصرار"], ["perseverance", "مثابرة"], ["effort", "جهد"], ["hard work", "العمل الجاد"], ["discipline", "انضباط"], ["motivation", "دافع / تحفيز"], ["obstacle", "عقبة"], ["overcome", "يتغلب على"], ["failure", "الفشل"], ["lesson", "درس / عبرة"], ["confidence", "ثقة بالنفس"], ["patience", "الصبر"], ["dedication", "تفانٍ / إخلاص"], ["plan", "خطة / يخطط"], ["focus", "تركيز / يركز"], ["opportunity", "فرصة"], ["challenge", "تحدٍ"], ["progress", "تقدم"], ["achievement", "إنجاز"], ["excellence", "التميز"], ["commitment", "التزام"], ["optimism", "تفاؤل"], ["skill", "مهارة"], ["talent", "موهبة"], ["reward", "مكافأة / ثمرة"], ["fulfillment", "تحقيق الذات / رضا"]], "a1": [["success", "النجاح"], ["achieve", "يحقق"], ["goal", "هدف"], ["ambition", "طموح"], ["determination", "عزيمة / إصرار"], ["perseverance", "مثابرة"], ["effort", "جهد"], ["hard work", "العمل الجاد"], ["discipline", "انضباط"], ["motivation", "دافع / تحفيز"], ["obstacle", "عقبة"], ["overcome", "يتغلب على"], ["failure", "الفشل"], ["lesson", "درس / عبرة"], ["confidence", "ثقة بالنفس"], ["patience", "الصبر"], ["dedication", "تفانٍ / إخلاص"], ["plan", "خطة / يخطط"], ["focus", "تركيز / يركز"], ["opportunity", "فرصة"], ["challenge", "تحدٍ"], ["progress", "تقدم"], ["achievement", "إنجاز"], ["excellence", "التميز"], ["commitment", "التزام"], ["optimism", "تفاؤل"], ["skill", "مهارة"], ["talent", "موهبة"], ["reward", "مكافأة / ثمرة"], ["fulfillment", "تحقيق الذات / رضا"]], "s2": [["role model", "قدوة"], ["inspire", "يلهم"], ["admire", "يُعجب بـ"], ["influence", "تأثير / يؤثر"], ["character", "شخصية"], ["honesty", "الصدق / الأمانة"], ["courage", "الشجاعة"], ["kindness", "اللطف / الطيبة"], ["wisdom", "الحكمة"], ["leadership", "القيادة"], ["respect", "احترام / يحترم"], ["generosity", "الكرم"], ["humility", "التواضع"], ["guidance", "إرشاد / توجيه"], ["support", "دعم / يدعم"], ["example", "مثال / نموذج"], ["values", "القيم"], ["ethics", "الأخلاق"], ["sacrifice", "تضحية / يضحي"], ["integrity", "النزاهة"], ["encourage", "يشجع"], ["mentor", "مرشد / موجّه"], ["behavior", "سلوك"], ["compassion", "تعاطف / رحمة"], ["responsibility", "مسؤولية"], ["strength", "قوة"], ["vision", "رؤية"], ["trust", "ثقة / يثق"], ["impact", "أثر"], ["legacy", "إرث / أثر باقٍ"]], "a2": [["role model", "قدوة"], ["inspire", "يلهم"], ["admire", "يُعجب بـ"], ["influence", "تأثير / يؤثر"], ["character", "شخصية"], ["honesty", "الصدق / الأمانة"], ["courage", "الشجاعة"], ["kindness", "اللطف / الطيبة"], ["wisdom", "الحكمة"], ["leadership", "القيادة"], ["respect", "احترام / يحترم"], ["generosity", "الكرم"], ["humility", "التواضع"], ["guidance", "إرشاد / توجيه"], ["support", "دعم / يدعم"], ["example", "مثال / نموذج"], ["values", "القيم"], ["ethics", "الأخلاق"], ["sacrifice", "تضحية / يضحي"], ["integrity", "النزاهة"], ["encourage", "يشجع"], ["mentor", "مرشد / موجّه"], ["behavior", "سلوك"], ["compassion", "تعاطف / رحمة"], ["responsibility", "مسؤولية"], ["strength", "قوة"], ["vision", "رؤية"], ["trust", "ثقة / يثق"], ["impact", "أثر"], ["legacy", "إرث / أثر باقٍ"]], "s3": [["education", "التعليم"], ["knowledge", "المعرفة"], ["school", "مدرسة"], ["university", "جامعة"], ["curriculum", "منهاج دراسي"], ["literacy", "محو الأمية / القراءة والكتابة"], ["teacher", "مدرس / معلم"], ["student", "طالب"], ["academic", "أكاديمي"], ["research", "بحث علمي"], ["critical thinking", "التفكير النقدي"], ["creativity", "الإبداع"], ["society", "المجتمع"], ["future", "المستقبل"], ["career", "مهنة / مسيرة مهنية"], ["degree", "شهادة جامعية"], ["scholarship", "منحة دراسية"], ["awareness", "الوعي"], ["empower", "يمكّن / يقوّي"], ["development", "التنمية / التطور"], ["qualification", "مؤهل علمي"], ["guidance", "توجيه"], ["discipline", "انضباط"], ["attendance", "الحضور / الدوام"], ["graduation", "التخرج"], ["ignorance", "الجهل"], ["enlightenment", "التنوير"], ["opportunity", "فرصة"], ["foundation", "أساس"], ["prosperity", "الازدهار"]], "a3": [["education", "التعليم"], ["knowledge", "المعرفة"], ["school", "مدرسة"], ["university", "جامعة"], ["curriculum", "منهاج دراسي"], ["literacy", "محو الأمية / القراءة والكتابة"], ["teacher", "مدرس / معلم"], ["student", "طالب"], ["academic", "أكاديمي"], ["research", "بحث علمي"], ["critical thinking", "التفكير النقدي"], ["creativity", "الإبداع"], ["society", "المجتمع"], ["future", "المستقبل"], ["career", "مهنة / مسيرة مهنية"], ["degree", "شهادة جامعية"], ["scholarship", "منحة دراسية"], ["awareness", "الوعي"], ["empower", "يمكّن / يقوّي"], ["development", "التنمية / التطور"], ["qualification", "مؤهل علمي"], ["guidance", "توجيه"], ["discipline", "انضباط"], ["attendance", "الحضور / الدوام"], ["graduation", "التخرج"], ["ignorance", "الجهل"], ["enlightenment", "التنوير"], ["opportunity", "فرصة"], ["foundation", "أساس"], ["prosperity", "الازدهار"]], "s4": [["lifelong learning", "التعلم مدى الحياة"], ["self-development", "تطوير الذات"], ["continuous", "مستمر"], ["adapt", "يتكيف"], ["upgrade", "يطوّر / يحدّث"], ["curiosity", "الفضول المعرفي"], ["training", "تدريب"], ["workshop", "ورشة عمل"], ["online course", "دورة عبر الإنترنت"], ["experience", "خبرة / تجربة"], ["growth", "نمو / تطور"], ["mindset", "عقلية / طريقة تفكير"], ["improvement", "تحسين"], ["ability", "قدرة"], ["flexibility", "المرونة"], ["independent", "مستقل"], ["habit", "عادة"], ["reading", "القراءة"], ["practice", "ممارسة / تدريب"], ["feedback", "تغذية راجعة / ملاحظات"], ["potential", "إمكانات كامنة"], ["mastery", "إتقان"], ["productivity", "الإنتاجية"], ["time management", "إدارة الوقت"], ["self-awareness", "الوعي بالذات"], ["innovation", "ابتكار"], ["competence", "كفاءة"], ["evolve", "يتطور"], ["horizon", "أفق"], ["lifelong", "مدى الحياة"]], "a4": [["lifelong learning", "التعلم مدى الحياة"], ["self-development", "تطوير الذات"], ["continuous", "مستمر"], ["adapt", "يتكيف"], ["upgrade", "يطوّر / يحدّث"], ["curiosity", "الفضول المعرفي"], ["training", "تدريب"], ["workshop", "ورشة عمل"], ["online course", "دورة عبر الإنترنت"], ["experience", "خبرة / تجربة"], ["growth", "نمو / تطور"], ["mindset", "عقلية / طريقة تفكير"], ["improvement", "تحسين"], ["ability", "قدرة"], ["flexibility", "المرونة"], ["independent", "مستقل"], ["habit", "عادة"], ["reading", "القراءة"], ["practice", "ممارسة / تدريب"], ["feedback", "تغذية راجعة / ملاحظات"], ["potential", "إمكانات كامنة"], ["mastery", "إتقان"], ["productivity", "الإنتاجية"], ["time management", "إدارة الوقت"], ["self-awareness", "الوعي بالذات"], ["innovation", "ابتكار"], ["competence", "كفاءة"], ["evolve", "يتطور"], ["horizon", "أفق"], ["lifelong", "مدى الحياة"]], "s5": [["healthcare", "الرعاية الصحية"], ["medicine", "الطب / الدواء"], ["treatment", "علاج"], ["diagnosis", "تشخيص"], ["surgery", "جراحة"], ["vaccine", "لقاح"], ["antibiotic", "مضاد حيوي"], ["hospital", "مستشفى"], ["patient", "مريض"], ["symptom", "عَرَض مرضي"], ["cure", "شفاء / علاج"], ["recovery", "تعافٍ"], ["research", "أبحاث طبية"], ["technology", "تقنية / تكنولوجيا"], ["equipment", "معدات طبية"], ["disease", "مرض"], ["infection", "عدوى"], ["immunity", "مناعة"], ["breakthrough", "إنجاز علمي كبير"], ["life expectancy", "متوسط العمر المتوقع"], ["clinic", "عيادة"], ["pharmacy", "صيدلية"], ["emergency", "طوارئ"], ["specialist", "طبيب مختص"], ["therapy", "علاج / مداواة"], ["monitoring", "مراقبة طبية"], ["transplant", "زراعة أعضاء"], ["precision", "دقة"], ["wellness", "العافية"], ["public health", "الصحة العامة"]], "a5": [["reading", "القراءة"], ["literature", "الأدب"], ["book", "كتاب"], ["novel", "رواية"], ["poetry", "الشعر"], ["author", "مؤلف / كاتب"], ["imagination", "الخيال"], ["knowledge", "المعرفة"], ["vocabulary", "المفردات"], ["expression", "التعبير"], ["culture", "الثقافة"], ["wisdom", "الحكمة"], ["empathy", "التعاطف"], ["perspective", "وجهة نظر"], ["library", "مكتبة"], ["story", "قصة"], ["classic", "كلاسيكي / خالد"], ["mind", "العقل"], ["enrich", "يُثري"], ["habit", "عادة"], ["entertain", "يمتع / يسلي"], ["educate", "يثقف"], ["critical", "نقدي"], ["creativity", "الإبداع"], ["language", "اللغة"], ["emotion", "عاطفة"], ["character", "شخصية أدبية"], ["theme", "موضوع / فكرة"], ["value", "قيمة"], ["inspire", "يلهم"]], "s6": [["prevention", "الوقاية"], ["cure", "العلاج"], ["healthy lifestyle", "نمط حياة صحي"], ["nutrition", "التغذية"], ["balanced diet", "نظام غذائي متوازن"], ["exercise", "ممارسة الرياضة"], ["hygiene", "النظافة الشخصية"], ["check-up", "فحص طبي دوري"], ["vaccination", "التطعيم / التلقيح"], ["early detection", "الكشف المبكر"], ["risk", "خطر"], ["avoid", "يتجنب"], ["protect", "يحمي"], ["habit", "عادة"], ["smoking", "التدخين"], ["obesity", "السمنة"], ["stress", "التوتر / الإجهاد"], ["sleep", "النوم"], ["hydration", "شرب الماء / الترطيب"], ["immune system", "جهاز المناعة"], ["awareness", "الوعي الصحي"], ["sanitation", "النظافة العامة"], ["chronic", "مزمن"], ["fitness", "اللياقة البدنية"], ["vitamins", "الفيتامينات"], ["mental health", "الصحة النفسية"], ["precaution", "إجراء احترازي"], ["cost-effective", "أوفر مادياً"], ["reduce", "يقلل"], ["well-being", "السلامة والعافية"]], "a6": [["perspective", "وجهة نظر"], ["influence", "تأثير / يؤثر"], ["plot", "حبكة القصة"], ["character", "شخصية"], ["message", "رسالة"], ["lesson", "درس / عبرة"], ["meaningful", "ذو معنى"], ["memorable", "لا يُنسى"], ["author", "مؤلف"], ["chapter", "فصل من كتاب"], ["style", "أسلوب"], ["emotion", "مشاعر"], ["reflect", "يتأمل / يعكس"], ["change", "تغيير"], ["mindset", "طريقة تفكير"], ["inspire", "يلهم"], ["challenge", "يتحدى"], ["belief", "معتقد / قناعة"], ["insight", "بصيرة / فهم عميق"], ["recommend", "ينصح بـ / يوصي"], ["moving", "مؤثر"], ["thought-provoking", "مثير للتفكير"], ["journey", "رحلة"], ["growth", "نمو فكري"], ["wisdom", "حكمة"], ["truth", "حقيقة"], ["humanity", "الإنسانية"], ["hope", "أمل"], ["impression", "انطباع"], ["favorite", "مفضل"]], "s7": [["engineering", "الهندسة"], ["smart city", "مدينة ذكية"], ["infrastructure", "البنية التحتية"], ["architecture", "العمارة"], ["construction", "البناء / التشييد"], ["design", "تصميم"], ["bridge", "جسر"], ["skyscraper", "ناطحة سحاب"], ["transport", "النقل والمواصلات"], ["traffic", "حركة المرور"], ["sensor", "حساس / مستشعر"], ["automation", "الأتمتة"], ["efficiency", "الكفاءة"], ["sustainable", "مستدام"], ["urban", "حضري / مدني"], ["planning", "تخطيط"], ["network", "شبكة"], ["energy-saving", "موفر للطاقة"], ["safety", "السلامة"], ["modern", "حديث"], ["innovation", "ابتكار"], ["materials", "مواد البناء"], ["concrete", "الخرسانة"], ["steel", "الفولاذ"], ["digital", "رقمي"], ["connectivity", "الترابط / الاتصال"], ["quality of life", "جودة الحياة"], ["maintenance", "صيانة"], ["public service", "خدمة عامة"], ["solution", "حل"]], "a7": [["cultural heritage", "التراث الثقافي"], ["preserve", "يحافظ على"], ["identity", "الهوية"], ["history", "التاريخ"], ["tradition", "تقليد"], ["customs", "عادات وتقاليد"], ["ancestors", "الأجداد"], ["monument", "نصب / أثر تاريخي"], ["artifact", "قطعة أثرية"], ["museum", "متحف"], ["folklore", "التراث الشعبي"], ["handicraft", "حرفة يدوية"], ["architecture", "العمارة التراثية"], ["language", "اللغة"], ["values", "القيم"], ["generation", "جيل"], ["pride", "فخر / اعتزاز"], ["roots", "الجذور"], ["protect", "يحمي"], ["restore", "يرمم"], ["authentic", "أصيل"], ["civilization", "حضارة"], ["legacy", "إرث"], ["diversity", "تنوع"], ["awareness", "وعي"], ["celebrate", "يحتفي بـ"], ["treasure", "كنز"], ["belonging", "الانتماء"], ["pass down", "يورّث"], ["national", "وطني"]], "s8": [["renewable energy", "الطاقة المتجددة"], ["solar power", "الطاقة الشمسية"], ["wind turbine", "توربين الرياح"], ["hydroelectric", "كهرومائي"], ["geothermal", "طاقة حرارية أرضية"], ["clean", "نظيف"], ["sustainable", "مستدام"], ["fossil fuel", "وقود أحفوري"], ["electricity", "كهرباء"], ["panel", "لوح شمسي"], ["generate", "يولّد"], ["power plant", "محطة توليد طاقة"], ["storage", "تخزين الطاقة"], ["battery", "بطارية"], ["efficiency", "كفاءة"], ["environment", "البيئة"], ["carbon-free", "خالٍ من الكربون"], ["cost", "تكلفة"], ["investment", "استثمار"], ["alternative", "بديل"], ["unlimited", "غير محدود"], ["natural", "طبيعي"], ["reduce", "يقلل"], ["pollution", "التلوث"], ["grid", "شبكة الكهرباء"], ["consumption", "استهلاك"], ["conservation", "ترشيد الاستهلاك"], ["future", "المستقبل"], ["reliable", "موثوق"], ["transition", "التحول الطاقي"]], "a8": [["landmark", "معلم تاريخي"], ["Syria", "سورية"], ["ancient", "قديم / عريق"], ["citadel", "قلعة"], ["Aleppo", "حلب"], ["Damascus", "دمشق"], ["Palmyra", "تدمر"], ["amphitheater", "مدرج روماني"], ["mosque", "مسجد"], ["church", "كنيسة"], ["souq", "سوق قديم"], ["civilization", "حضارة"], ["architecture", "فن العمارة"], ["stone", "حجر"], ["ruins", "آثار"], ["heritage", "تراث"], ["history", "تاريخ"], ["tourism", "السياحة"], ["visitor", "زائر"], ["magnificence", "روعة / عظمة"], ["symbol", "رمز"], ["beauty", "جمال"], ["century", "قرن"], ["preserve", "يحفظ"], ["restore", "يرمم"], ["witness", "شاهد على التاريخ"], ["unique", "فريد من نوعه"], ["pride", "فخر"], ["culture", "ثقافة"], ["world heritage", "تراث عالمي"]], "s9": [["human rights", "حقوق الإنسان"], ["justice", "العدالة"], ["equality", "المساواة"], ["freedom", "الحرية"], ["dignity", "الكرامة"], ["law", "القانون"], ["fairness", "الإنصاف"], ["respect", "الاحترام"], ["discrimination", "التمييز"], ["tolerance", "التسامح"], ["peace", "السلام"], ["protection", "الحماية"], ["citizen", "مواطن"], ["duty", "واجب"], ["liberty", "الحرية الشخصية"], ["solidarity", "التضامن"], ["ethics", "الأخلاق"], ["constitution", "الدستور"], ["welfare", "الرفاهية / الرعاية"], ["access", "الوصول / الإتاحة"], ["voice", "صوت / تعبير"], ["inclusion", "الدمج / الشمول"], ["harmony", "الانسجام"], ["accountability", "المساءلة"], ["coexistence", "التعايش"], ["empathy", "التعاطف"], ["security", "الأمن"], ["universal", "عالمي / شامل"], ["defend", "يدافع عن"], ["principles", "المبادئ"]], "a9": [["human rights", "حقوق الإنسان"], ["justice", "العدالة"], ["equality", "المساواة"], ["freedom", "الحرية"], ["dignity", "الكرامة"], ["law", "القانون"], ["fairness", "الإنصاف"], ["respect", "الاحترام"], ["discrimination", "التمييز"], ["tolerance", "التسامح"], ["peace", "السلام"], ["protection", "الحماية"], ["citizen", "مواطن"], ["duty", "واجب"], ["liberty", "الحرية الشخصية"], ["solidarity", "التضامن"], ["ethics", "الأخلاق"], ["constitution", "الدستور"], ["welfare", "الرفاهية / الرعاية"], ["access", "الوصول / الإتاحة"], ["voice", "صوت / تعبير"], ["inclusion", "الدمج / الشمول"], ["harmony", "الانسجام"], ["accountability", "المساءلة"], ["coexistence", "التعايش"], ["empathy", "التعاطف"], ["security", "الأمن"], ["universal", "عالمي / شامل"], ["defend", "يدافع عن"], ["principles", "المبادئ"]], "s10": [["voluntary work", "العمل التطوعي"], ["volunteer", "متطوع / يتطوع"], ["community", "المجتمع المحلي"], ["charity", "عمل خيري / صدقة"], ["help", "مساعدة / يساعد"], ["support", "دعم / يدعم"], ["donate", "يتبرع"], ["campaign", "حملة"], ["organization", "منظمة / جمعية"], ["cooperation", "التعاون"], ["teamwork", "العمل الجماعي"], ["generosity", "الكرم"], ["service", "خدمة"], ["needy", "محتاج"], ["elderly", "كبار السن"], ["orphan", "يتيم"], ["shelter", "مأوى"], ["relief", "إغاثة"], ["initiative", "مبادرة"], ["participate", "يشارك"], ["contribute", "يساهم"], ["belonging", "الانتماء"], ["unpaid", "غير مدفوع الأجر"], ["compassion", "الرحمة / التعاطف"], ["benefit", "فائدة / يستفيد"], ["humanitarian", "إنساني"], ["unity", "الوحدة / التكاتف"], ["impact", "أثر إيجابي"], ["kindness", "الإحسان / اللطف"], ["effort", "جهد"]], "a10": [["voluntary work", "العمل التطوعي"], ["volunteer", "متطوع / يتطوع"], ["community", "المجتمع المحلي"], ["charity", "عمل خيري / صدقة"], ["help", "مساعدة / يساعد"], ["support", "دعم / يدعم"], ["donate", "يتبرع"], ["campaign", "حملة"], ["organization", "منظمة / جمعية"], ["cooperation", "التعاون"], ["teamwork", "العمل الجماعي"], ["generosity", "الكرم"], ["service", "خدمة"], ["needy", "محتاج"], ["elderly", "كبار السن"], ["orphan", "يتيم"], ["shelter", "مأوى"], ["relief", "إغاثة"], ["initiative", "مبادرة"], ["participate", "يشارك"], ["contribute", "يساهم"], ["belonging", "الانتماء"], ["unpaid", "غير مدفوع الأجر"], ["compassion", "الرحمة / التعاطف"], ["benefit", "فائدة / يستفيد"], ["humanitarian", "إنساني"], ["unity", "الوحدة / التكاتف"], ["impact", "أثر إيجابي"], ["kindness", "الإحسان / اللطف"], ["effort", "جهد"]], "s11": [["environment", "البيئة"], ["nature", "الطبيعة"], ["protect", "يحمي"], ["preserve", "يحافظ على"], ["ecosystem", "النظام البيئي"], ["wildlife", "الحياة البرية"], ["forest", "غابة"], ["recycling", "إعادة التدوير"], ["waste", "النفايات"], ["sustainable", "مستدام"], ["conservation", "الحفاظ على الموارد"], ["habitat", "موطن طبيعي"], ["biodiversity", "التنوع الحيوي"], ["plant", "يزرع / نبات"], ["clean", "نظيف / ينظف"], ["green", "صديق للبيئة / أخضر"], ["resources", "الموارد الطبيعية"], ["balance", "توازن"], ["awareness", "الوعي البيئي"], ["responsibility", "مسؤولية"], ["reduce", "يقلل"], ["reuse", "يعيد استخدام"], ["eco-friendly", "صديق للبيئة"], ["future generations", "الأجيال القادمة"], ["soil", "التربة"], ["atmosphere", "الغلاف الجوي"], ["planet", "الكوكب"], ["damage", "ضرر / يُلحق ضرراً"], ["restore", "يستعيد / يرمم"], ["harmony", "تناغم"]], "a11": [["environment", "البيئة"], ["nature", "الطبيعة"], ["protect", "يحمي"], ["preserve", "يحافظ على"], ["ecosystem", "النظام البيئي"], ["wildlife", "الحياة البرية"], ["forest", "غابة"], ["recycling", "إعادة التدوير"], ["waste", "النفايات"], ["sustainable", "مستدام"], ["conservation", "الحفاظ على الموارد"], ["habitat", "موطن طبيعي"], ["biodiversity", "التنوع الحيوي"], ["plant", "يزرع / نبات"], ["clean", "نظيف / ينظف"], ["green", "صديق للبيئة / أخضر"], ["resources", "الموارد الطبيعية"], ["balance", "توازن"], ["awareness", "الوعي البيئي"], ["responsibility", "مسؤولية"], ["reduce", "يقلل"], ["reuse", "يعيد استخدام"], ["eco-friendly", "صديق للبيئة"], ["future generations", "الأجيال القادمة"], ["soil", "التربة"], ["atmosphere", "الغلاف الجوي"], ["planet", "الكوكب"], ["damage", "ضرر / يُلحق ضرراً"], ["restore", "يستعيد / يرمم"], ["harmony", "تناغم"]], "s12": [["pollution", "التلوث"], ["climate change", "التغير المناخي"], ["global warming", "الاحتباس الحراري"], ["emissions", "الانبعاثات"], ["carbon dioxide", "ثاني أكسيد الكربون"], ["fossil fuels", "الوقود الأحفوري"], ["deforestation", "إزالة الغابات"], ["factory", "مصنع"], ["smoke", "دخان"], ["toxic", "سام"], ["plastic", "البلاستيك"], ["smog", "الضباب الدخاني"], ["drought", "الجفاف"], ["flood", "فيضان"], ["melting", "ذوبان الجليد"], ["sea level", "مستوى سطح البحر"], ["temperature", "درجة الحرارة"], ["threat", "تهديد"], ["consequence", "عاقبة / نتيجة"], ["harmful", "ضار"], ["clean energy", "الطاقة النظيفة"], ["solution", "حل"], ["action", "إجراء / عمل"], ["policy", "سياسة"], ["reduce", "يخفض / يقلل"], ["ozone layer", "طبقة الأوزون"], ["contamination", "تلوث كيميائي أو مائي"], ["exhaust", "عادم السيارات"], ["crisis", "أزمة"], ["urgent", "عاجل / ملحّ"]], "a12": [["pollution", "التلوث"], ["climate change", "التغير المناخي"], ["global warming", "الاحتباس الحراري"], ["emissions", "الانبعاثات"], ["carbon dioxide", "ثاني أكسيد الكربون"], ["fossil fuels", "الوقود الأحفوري"], ["deforestation", "إزالة الغابات"], ["factory", "مصنع"], ["smoke", "دخان"], ["toxic", "سام"], ["plastic", "البلاستيك"], ["smog", "الضباب الدخاني"], ["drought", "الجفاف"], ["flood", "فيضان"], ["melting", "ذوبان الجليد"], ["sea level", "مستوى سطح البحر"], ["temperature", "درجة الحرارة"], ["threat", "تهديد"], ["consequence", "عاقبة / نتيجة"], ["harmful", "ضار"], ["clean energy", "الطاقة النظيفة"], ["solution", "حل"], ["action", "إجراء / عمل"], ["policy", "سياسة"], ["reduce", "يخفض / يقلل"], ["ozone layer", "طبقة الأوزون"], ["contamination", "تلوث كيميائي أو مائي"], ["exhaust", "عادم السيارات"], ["crisis", "أزمة"], ["urgent", "عاجل / ملحّ"]], "s13": [["artificial intelligence", "الذكاء الاصطناعي"], ["algorithm", "خوارزمية"], ["data", "بيانات"], ["machine learning", "تعلم الآلة"], ["automation", "الأتمتة"], ["smart", "ذكي"], ["assistant", "مساعد ذكي"], ["application", "تطبيق"], ["accuracy", "الدقة"], ["speed", "السرعة"], ["analyze", "يحلل"], ["predict", "يتنبأ"], ["decision", "قرار"], ["healthcare", "الرعاية الصحية"], ["education", "التعليم"], ["translate", "يترجم"], ["voice recognition", "التعرف على الصوت"], ["privacy", "الخصوصية"], ["ethics", "الأخلاقيات"], ["bias", "التحيز"], ["tool", "أداة"], ["efficiency", "الكفاءة"], ["innovation", "ابتكار"], ["transform", "يغيّر / يحوّل"], ["daily life", "الحياة اليومية"], ["system", "نظام"], ["software", "برمجيات"], ["challenge", "تحدٍ"], ["human", "بشري / إنسان"], ["future", "المستقبل"]], "a13": [["media", "الإعلام"], ["journalism", "الصحافة"], ["news", "الأخبار"], ["press", "الصحافة المكتوبة"], ["broadcast", "بث إذاعي أو تلفزيوني"], ["newspaper", "صحيفة / جريدة"], ["reporter", "مراسل صحفي"], ["truth", "الحقيقة"], ["credibility", "المصداقية"], ["objectivity", "الموضوعية"], ["inform", "يُعلم / يخبر"], ["educate", "يثقف"], ["public opinion", "الرأي العام"], ["awareness", "الوعي"], ["freedom", "حرية التعبير"], ["ethics", "أخلاقيات المهنة"], ["source", "مصدر"], ["accurate", "دقيق"], ["investigate", "يحقق صحفياً"], ["article", "مقال"], ["interview", "مقابلة"], ["audience", "الجمهور"], ["influence", "تأثير"], ["society", "المجتمع"], ["digital media", "الإعلام الرقمي"], ["transparency", "الشفافية"], ["responsibility", "مسؤولية"], ["event", "حدث"], ["coverage", "تغطية إعلامية"], ["voice", "صوت المجتمع"]], "s14": [["robot", "روبوت"], ["robotics", "علم الروبوتات"], ["automation", "الأتمتة"], ["workplace", "مكان العمل"], ["industry", "الصناعة"], ["factory", "مصنع"], ["task", "مهمة"], ["repetitive", "متكرر / روتيني"], ["dangerous", "خطير"], ["precision", "دقة متناهية"], ["productivity", "الإنتاجية"], ["efficiency", "الكفاءة"], ["unemployment", "البطالة"], ["replace", "يستبدل"], ["job market", "سوق العمل"], ["new skills", "مهارات جديدة"], ["retraining", "إعادة التأهيل"], ["human touch", "اللمسة البشرية"], ["creativity", "الإبداع"], ["cooperation", "التعاون"], ["economy", "الاقتصاد"], ["cost", "تكلفة"], ["maintenance", "صيانة"], ["programming", "البرمجة"], ["engineer", "مهندس"], ["control", "تحكم"], ["assist", "يساعد"], ["advantage", "ميزة"], ["concern", "قلق / تخوف"], ["adapt", "يتكيف"]], "a14": [["fake news", "الأخبار الكاذبة"], ["critical thinking", "التفكير النقدي"], ["rumor", "إشاعة"], ["misinformation", "معلومات مضللة"], ["verify", "يتحقق من"], ["fact-check", "تدقيق الحقائق"], ["source", "مصدر"], ["reliable", "موثوق"], ["evidence", "دليل"], ["headline", "عنوان رئيسي"], ["clickbait", "عنوان مضلل لجذب النقرات"], ["bias", "تحيز"], ["manipulate", "يتلاعب"], ["deceive", "يخدع"], ["share", "يشارك"], ["spread", "ينتشر"], ["viral", "منتشر بسرعة"], ["doubt", "شك / يشكك"], ["question", "يتساءل"], ["analyze", "يحلل"], ["logic", "المنطق"], ["awareness", "الوعي"], ["panic", "ذعر"], ["harm", "ضرر"], ["truth", "الحقيقة"], ["media literacy", "الثقافة الإعلامية"], ["trust", "ثقة"], ["cautious", "حذر"], ["confirm", "يؤكد"], ["responsible", "مسؤول"]], "s15": [["space", "الفضاء"], ["exploration", "استكشاف"], ["astronomy", "علم الفلك"], ["planet", "كوكب"], ["galaxy", "مجرة"], ["universe", "الكون"], ["astronaut", "رائد فضاء"], ["spacecraft", "مركبة فضائية"], ["rocket", "صاروخ"], ["satellite", "قمر صناعي"], ["orbit", "مدار"], ["gravity", "الجاذبية"], ["telescope", "تلسكوب"], ["mission", "مهمة فضائية"], ["Mars", "المريخ"], ["moon", "القمر"], ["solar system", "المجموعة الشمسية"], ["discovery", "اكتشاف"], ["research", "بحث علمي"], ["atmosphere", "الغلاف الجوي"], ["launch", "إطلاق"], ["station", "محطة فضائية"], ["distance", "مسافة"], ["mystery", "لغز"], ["origin", "أصل / نشأة"], ["technology", "تقنية"], ["cost", "تكلفة"], ["benefit", "فائدة"], ["communication", "اتصالات"], ["horizon", "أفق"]], "a15": [["globalization", "العولمة"], ["tradition", "تقليد"], ["local", "محلي"], ["global", "عالمي"], ["culture", "ثقافة"], ["identity", "هوية"], ["exchange", "تبادل"], ["influence", "تأثير"], ["economy", "الاقتصاد"], ["trade", "التجارة"], ["communication", "التواصل"], ["technology", "التكنولوجيا"], ["lifestyle", "نمط الحياة"], ["language", "اللغة"], ["diversity", "التنوع"], ["values", "القيم"], ["customs", "العادات"], ["challenge", "تحدٍ"], ["opportunity", "فرصة"], ["preserve", "يحافظ على"], ["balance", "توازن"], ["modernity", "الحداثة"], ["heritage", "التراث"], ["openness", "الانفتاح"], ["border", "حدود"], ["connect", "يربط"], ["consumerism", "الاستهلاكية"], ["harmony", "انسجام"], ["adapt", "يتكيف"], ["roots", "الجذور"]], "s16": [["scientific research", "البحث العلمي"], ["innovation", "الابتكار"], ["experiment", "تجربة علمية"], ["laboratory", "مختبر"], ["hypothesis", "فرضية"], ["evidence", "دليل"], ["theory", "نظرية"], ["discovery", "اكتشاف"], ["invention", "اختراع"], ["scientist", "عالم"], ["method", "منهجية / طريقة"], ["observation", "ملاحظة"], ["analysis", "تحليل"], ["result", "نتيجة"], ["conclusion", "استنتاج"], ["funding", "تمويل"], ["progress", "تقدم"], ["breakthrough", "اختراق علمي"], ["knowledge", "المعرفة"], ["curiosity", "الفضول العلمي"], ["accuracy", "الدقة"], ["verify", "يتحقق من"], ["publish", "ينشر"], ["journal", "مجلة علمية"], ["collaboration", "تعاون"], ["solution", "حل"], ["impact", "أثر"], ["society", "المجتمع"], ["development", "التطور"], ["future", "المستقبل"]], "a16": [["foreign language", "لغة أجنبية"], ["communication", "التواصل"], ["fluency", "الطلاقة"], ["vocabulary", "المفردات"], ["grammar", "القواعد"], ["pronunciation", "النطق"], ["accent", "لهجة"], ["translation", "الترجمة"], ["bilingual", "ثنائي اللغة"], ["culture", "الثقافة"], ["travel", "السفر"], ["career", "مهنة"], ["opportunity", "فرصة"], ["education", "التعليم"], ["scholarship", "منحة دراسية"], ["confidence", "ثقة"], ["memory", "الذاكرة"], ["brain", "الدماغ"], ["skill", "مهارة"], ["practice", "ممارسة"], ["listen", "يستمع"], ["speak", "يتحدث"], ["read", "يقرأ"], ["write", "يكتب"], ["connect", "يتواصل"], ["global", "عالمي"], ["horizon", "أفق"], ["understand", "يفهم"], ["patience", "صبر"], ["advantage", "ميزة"]], "s17": [["natural disaster", "كارثة طبيعية"], ["earthquake", "زلزال"], ["flood", "فيضان"], ["hurricane", "إعصار"], ["volcano", "بركان"], ["tsunami", "تسونامي"], ["wildfire", "حريق غابات"], ["drought", "جفاف"], ["landslide", "انهيار أرضي"], ["damage", "أضرار / دمار"], ["destruction", "تدمير"], ["safety", "السلامة"], ["precaution", "إجراء احترازي"], ["warning", "تحذير / إنذار"], ["evacuation", "إخلاء"], ["shelter", "ملجأ / مأوى"], ["first aid", "إسعافات أولية"], ["emergency kit", "حقيبة طوارئ"], ["calm", "هدوء / هادئ"], ["prepare", "يستعد"], ["survive", "ينجو"], ["victim", "ضحية"], ["risk", "خطر"], ["predict", "يتنبأ"], ["alert", "تنبيه / متيقظ"], ["building code", "معايير البناء الآمن"], ["drill", "تدريب على الطوارئ"], ["protect", "يحمي"], ["severe", "شديد / قاسٍ"], ["recovery", "التعافي"]], "a17": [["natural disaster", "كارثة طبيعية"], ["earthquake", "زلزال"], ["flood", "فيضان"], ["hurricane", "إعصار"], ["volcano", "بركان"], ["tsunami", "تسونامي"], ["wildfire", "حريق غابات"], ["drought", "جفاف"], ["landslide", "انهيار أرضي"], ["damage", "أضرار / دمار"], ["destruction", "تدمير"], ["safety", "السلامة"], ["precaution", "إجراء احترازي"], ["warning", "تحذير / إنذار"], ["evacuation", "إخلاء"], ["shelter", "ملجأ / مأوى"], ["first aid", "إسعافات أولية"], ["emergency kit", "حقيبة طوارئ"], ["calm", "هدوء / هادئ"], ["prepare", "يستعد"], ["survive", "ينجو"], ["victim", "ضحية"], ["risk", "خطر"], ["predict", "يتنبأ"], ["alert", "تنبيه / متيقظ"], ["building code", "معايير البناء الآمن"], ["drill", "تدريب على الطوارئ"], ["protect", "يحمي"], ["severe", "شديد / قاسٍ"], ["recovery", "التعافي"]], "s18": [["emergency", "حالة طوارئ"], ["rescue", "إنقاذ / ينقذ"], ["response", "استجابة"], ["ambulance", "سيارة إسعاف"], ["firefighter", "رجل إطفاء"], ["paramedic", "مسعف"], ["aid", "مساعدة / إغاثة"], ["supply", "إمدادات"], ["medical care", "رعاية طبية"], ["shelter", "مأوى"], ["volunteer", "متطوع"], ["teamwork", "عمل جماعي"], ["coordination", "تنسيق"], ["immediate", "فوري"], ["urgent", "عاجل"], ["brave", "شجاع"], ["save lives", "إنقاذ الأرواح"], ["injured", "مصاب"], ["trapped", "عالق"], ["search", "بحث"], ["food", "طعام"], ["clean water", "مياه نظيفة"], ["blanket", "بطانية"], ["donate", "يتبرع"], ["solidarity", "تضامن"], ["rebuild", "إعادة الإعمار"], ["hope", "أمل"], ["support", "دعم"], ["hero", "بطل"], ["humanity", "الإنسانية"]], "a18": [["emergency", "حالة طوارئ"], ["rescue", "إنقاذ / ينقذ"], ["response", "استجابة"], ["ambulance", "سيارة إسعاف"], ["firefighter", "رجل إطفاء"], ["paramedic", "مسعف"], ["aid", "مساعدة / إغاثة"], ["supply", "إمدادات"], ["medical care", "رعاية طبية"], ["shelter", "مأوى"], ["volunteer", "متطوع"], ["teamwork", "عمل جماعي"], ["coordination", "تنسيق"], ["immediate", "فوري"], ["urgent", "عاجل"], ["brave", "شجاع"], ["save lives", "إنقاذ الأرواح"], ["injured", "مصاب"], ["trapped", "عالق"], ["search", "بحث"], ["food", "طعام"], ["clean water", "مياه نظيفة"], ["blanket", "بطانية"], ["donate", "يتبرع"], ["solidarity", "تضامن"], ["rebuild", "إعادة الإعمار"], ["hope", "أمل"], ["support", "دعم"], ["hero", "بطل"], ["humanity", "الإنسانية"]], "s19": [["tourism", "السياحة"], ["tourist", "سائح"], ["culture", "الثقافة"], ["exchange", "تبادل"], ["destination", "وجهة سياحية"], ["economy", "الاقتصاد"], ["income", "دخل"], ["hospitality", "الضيافة"], ["tradition", "تقليد / عادات"], ["heritage", "التراث"], ["landmark", "معلم بارز"], ["museum", "متحف"], ["guide", "دليل سياحي"], ["accommodation", "إقامة / فندق"], ["local", "محلي"], ["customs", "عادات وتقاليد"], ["cuisine", "المطبخ / الطعام التقليدي"], ["souvenir", "تذكار"], ["explore", "يستكشف"], ["experience", "تجربة"], ["attraction", "معلم جذب"], ["respect", "احترام"], ["diversity", "التنوع"], ["understanding", "تفاهم"], ["promote", "يروّج / يعزز"], ["employment", "فرص عمل"], ["architecture", "العمارة"], ["festival", "مهرجان"], ["welcoming", "مضياف / مرحّب"], ["sustainable", "مستدام"]], "a19": [["tourism", "السياحة"], ["tourist", "سائح"], ["culture", "الثقافة"], ["exchange", "تبادل"], ["destination", "وجهة سياحية"], ["economy", "الاقتصاد"], ["income", "دخل"], ["hospitality", "الضيافة"], ["tradition", "تقليد / عادات"], ["heritage", "التراث"], ["landmark", "معلم بارز"], ["museum", "متحف"], ["guide", "دليل سياحي"], ["accommodation", "إقامة / فندق"], ["local", "محلي"], ["customs", "عادات وتقاليد"], ["cuisine", "المطبخ / الطعام التقليدي"], ["souvenir", "تذكار"], ["explore", "يستكشف"], ["experience", "تجربة"], ["attraction", "معلم جذب"], ["respect", "احترام"], ["diversity", "التنوع"], ["understanding", "تفاهم"], ["promote", "يروّج / يعزز"], ["employment", "فرص عمل"], ["architecture", "العمارة"], ["festival", "مهرجان"], ["welcoming", "مضياف / مرحّب"], ["sustainable", "مستدام"]], "s20": [["journey", "رحلة"], ["memorable", "لا يُنسى"], ["travel", "السفر / يسافر"], ["adventure", "مغامرة"], ["destination", "وجهة"], ["scenery", "منظر طبيعي"], ["breathtaking", "خلّاب / ساحر"], ["luggage", "أمتعة السفر"], ["itinerary", "برنامج الرحلة"], ["departure", "المغادرة"], ["arrival", "الوصول"], ["companion", "رفيق السفر"], ["explore", "يستكشف"], ["discover", "يكتشف"], ["photograph", "صورة فوتوغرافية"], ["memory", "ذكرى"], ["excitement", "حماس"], ["relax", "يسترخي"], ["mountain", "جبل"], ["beach", "شاطئ"], ["historic", "تاريخي"], ["local food", "طعام محلي"], ["friendly", "ودود"], ["unforgettable", "لا يُنسى"], ["sunset", "غروب الشمس"], ["camp", "مخيم / يخيم"], ["route", "طريق / مسار"], ["impression", "انطباع"], ["enjoy", "يستمتع"], ["return", "العودة"]], "a20": [["journey", "رحلة"], ["memorable", "لا يُنسى"], ["travel", "السفر / يسافر"], ["adventure", "مغامرة"], ["destination", "وجهة"], ["scenery", "منظر طبيعي"], ["breathtaking", "خلّاب / ساحر"], ["luggage", "أمتعة السفر"], ["itinerary", "برنامج الرحلة"], ["departure", "المغادرة"], ["arrival", "الوصول"], ["companion", "رفيق السفر"], ["explore", "يستكشف"], ["discover", "يكتشف"], ["photograph", "صورة فوتوغرافية"], ["memory", "ذكرى"], ["excitement", "حماس"], ["relax", "يسترخي"], ["mountain", "جبل"], ["beach", "شاطئ"], ["historic", "تاريخي"], ["local food", "طعام محلي"], ["friendly", "ودود"], ["unforgettable", "لا يُنسى"], ["sunset", "غروب الشمس"], ["camp", "مخيم / يخيم"], ["route", "طريق / مسار"], ["impression", "انطباع"], ["enjoy", "يستمتع"], ["return", "العودة"]], "s21": [["water scarcity", "شح المياه"], ["conservation", "الحفاظ / الترشيد"], ["freshwater", "المياه العذبة"], ["drought", "الجفاف"], ["shortage", "نقص"], ["resource", "مورد"], ["consumption", "استهلاك"], ["waste", "هدر"], ["irrigation", "الري"], ["drip irrigation", "الري بالتنقيط"], ["desalination", "تحلية المياه"], ["groundwater", "المياه الجوفية"], ["river", "نهر"], ["dam", "سد"], ["rainfall", "هطول الأمطار"], ["leak", "تسرب"], ["filter", "فلتر / ينقي"], ["purify", "ينقي المياه"], ["pollution", "التلوث"], ["population", "السكان"], ["demand", "الطلب"], ["management", "إدارة"], ["precious", "ثمين"], ["essential", "أساسي / ضروري"], ["save", "يوفر / يحفظ"], ["reuse", "يعيد استخدام"], ["awareness", "الوعي"], ["crisis", "أزمة"], ["sustainable", "مستدام"], ["survival", "البقاء"]], "a21": [["youth", "الشباب"], ["future", "المستقبل"], ["energy", "طاقة / حيوية"], ["ambition", "طموح"], ["creativity", "الإبداع"], ["leadership", "القيادة"], ["responsibility", "مسؤولية"], ["change", "التغيير"], ["progress", "التقدم"], ["society", "المجتمع"], ["education", "التعليم"], ["innovation", "الابتكار"], ["volunteer", "تطوع"], ["participation", "مشاركة"], ["empower", "يمكّن"], ["opportunity", "فرصة"], ["challenge", "تحدٍ"], ["hope", "أمل"], ["generation", "جيل"], ["dream", "حلم"], ["contribute", "يساهم"], ["build", "يبني"], ["potential", "إمكانات"], ["vision", "رؤية"], ["determination", "إصرار"], ["skill", "مهارة"], ["active", "نشيط / فاعل"], ["positive", "إيجابي"], ["role", "دور"], ["nation", "وطن / أمة"]], "s22": [["agriculture", "الزراعة"], ["farming", "الفلاحة / الزراعة"], ["crop", "محصول"], ["harvest", "حصاد"], ["soil", "التربة"], ["fertile", "خصب"], ["irrigation", "الري"], ["greenhouse", "بيت بلاستيكي / دفيئة"], ["fertilizer", "سماد"], ["pesticide", "مبيد حشري"], ["organic", "عضوي"], ["machinery", "آلات زراعية"], ["drone", "طائرة مسيّرة"], ["sensor", "مستشعر"], ["yield", "إنتاجية / غلة"], ["food security", "الأمن الغذائي"], ["efficiency", "الكفاءة"], ["quality", "الجودة"], ["seeds", "بذور"], ["livestock", "الثروة الحيوانية"], ["climate", "المناخ"], ["modern", "حديث"], ["sustainable", "مستدام"], ["farmer", "مزارع"], ["production", "الإنتاج"], ["monitor", "يراقب"], ["water-saving", "موفر للمياه"], ["innovation", "ابتكار"], ["economy", "الاقتصاد"], ["rural", "ريفي"]], "a22": [["career", "مهنة / مسار مهني"], ["profession", "مهنة"], ["choice", "اختيار"], ["passion", "شغف"], ["interest", "اهتمام"], ["talent", "موهبة"], ["skill", "مهارة"], ["qualification", "مؤهل"], ["degree", "شهادة"], ["job market", "سوق العمل"], ["salary", "راتب"], ["stability", "استقرار"], ["satisfaction", "رضا وظيفي"], ["advice", "نصيحة"], ["guidance", "توجيه مهني"], ["plan", "خطة"], ["goal", "هدف"], ["ambition", "طموح"], ["experience", "خبرة"], ["training", "تدريب"], ["interview", "مقابلة عمل"], ["opportunity", "فرصة"], ["demand", "طلب"], ["decision", "قرار"], ["future", "مستقبل"], ["balance", "توازن"], ["dedication", "إخلاص"], ["success", "نجاح"], ["growth", "نمو"], ["suitable", "مناسب"]], "s23": [["cybersecurity", "الأمن السيبراني"], ["internet", "الإنترنت"], ["privacy", "الخصوصية"], ["password", "كلمة المرور"], ["hacker", "مخترق / هاكر"], ["virus", "فيروس"], ["malware", "برمجيات خبيثة"], ["phishing", "تصيد احتيالي"], ["scam", "احتيال إلكتروني"], ["data", "بيانات"], ["protect", "يحمي"], ["encryption", "التشفير"], ["firewall", "جدار حماية"], ["update", "تحديث"], ["account", "حساب"], ["identity theft", "سرقة الهوية"], ["threat", "تهديد"], ["attack", "هجوم إلكتروني"], ["safe", "آمن"], ["link", "رابط"], ["suspicious", "مشبوه"], ["backup", "نسخة احتياطية"], ["network", "شبكة"], ["device", "جهاز"], ["awareness", "الوعي الرقمي"], ["digital", "رقمي"], ["verify", "يتحقق"], ["secure", "آمن / يؤمّن"], ["risk", "خطر"], ["caution", "حذر"]], "a23": [["social media", "وسائل التواصل الاجتماعي"], ["relationship", "علاقة"], ["communication", "تواصل"], ["connect", "يتصل / يربط"], ["platform", "منصة"], ["profile", "ملف شخصي"], ["message", "رسالة"], ["virtual", "افتراضي"], ["face-to-face", "وجهاً لوجه"], ["isolation", "عزلة"], ["addiction", "إدمان"], ["privacy", "الخصوصية"], ["cyberbullying", "التنمر الإلكتروني"], ["comparison", "المقارنة"], ["friendship", "صداقة"], ["family", "العائلة"], ["distance", "مسافة"], ["instant", "فوري"], ["share", "يشارك"], ["influence", "تأثير"], ["positive", "إيجابي"], ["negative", "سلبي"], ["balance", "توازن"], ["real life", "الحياة الواقعية"], ["attention", "انتباه"], ["time", "الوقت"], ["emotion", "مشاعر"], ["support", "دعم"], ["limit", "حد / يحدّ"], ["healthy", "صحي"]], "s24": [["smartphone", "هاتف ذكي"], ["student", "طالب"], ["impact", "أثر / تأثير"], ["distraction", "تشتيت الانتباه"], ["concentration", "التركيز"], ["addiction", "إدمان"], ["screen time", "وقت الشاشة"], ["application", "تطبيق"], ["educational", "تعليمي"], ["dictionary", "قاموس"], ["information", "معلومات"], ["access", "وصول"], ["communication", "تواصل"], ["social media", "وسائل التواصل"], ["notification", "إشعار"], ["sleep", "النوم"], ["eyesight", "البصر"], ["academic", "أكاديمي"], ["performance", "أداء"], ["balance", "توازن"], ["self-control", "ضبط النفس"], ["schedule", "جدول زمني"], ["useful", "مفيد"], ["harmful", "ضار"], ["tool", "أداة"], ["research", "بحث"], ["study", "الدراسة"], ["habit", "عادة"], ["limit", "يحدّ من"], ["wise use", "استخدام حكيم"]], "a24": [["communication", "التواصل"], ["effective", "فعّال"], ["listen", "يستمع"], ["active listening", "الاستماع الفعّال"], ["clarity", "الوضوح"], ["body language", "لغة الجسد"], ["eye contact", "التواصل البصري"], ["tone", "نبرة الصوت"], ["respect", "الاحترام"], ["empathy", "التعاطف"], ["understand", "يفهم"], ["express", "يعبّر عن"], ["message", "رسالة"], ["feedback", "تغذية راجعة"], ["dialogue", "حوار"], ["persuade", "يقنع"], ["confidence", "ثقة"], ["polite", "مهذب"], ["honest", "صادق"], ["misunderstanding", "سوء فهم"], ["resolve", "يحلّ"], ["conflict", "خلاف"], ["teamwork", "عمل جماعي"], ["relationship", "علاقة"], ["skill", "مهارة"], ["audience", "الجمهور"], ["concise", "موجز / مختصر"], ["open-minded", "منفتح الذهن"], ["trust", "ثقة"], ["success", "نجاح"]]};
+
+    function setBranch(branch) {
+      currentBranch = branch;
+      document.getElementById("btnSci").classList.toggle("active", branch === "sci");
+      document.getElementById("btnArts").classList.toggle("active", branch === "arts");
+      saveDraft();
+    }
+
+    function switchTab(tabName) {
+      stopAudio();
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + tabName);
+      });
+      if (tabName === "topics") renderTopics();
+      if (tabName === "vocab") renderTopicVocab();
+    }
+
+    function stopAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+    }
+
+    function playSpeech(text, slow = false) {
+      stopAudio();
+      const url = `${WORKER_URL}/tts?text=${encodeURIComponent(text)}&slow=${slow ? "1" : "0"}`;
+      currentAudio = new Audio(url);
+      currentAudio.play().catch(() => {});
+    }
+
+    function populateVocabSelect() {
+      const sel = document.getElementById("vocabTopicSelect");
+      sel.innerHTML = TOPICS.map(t =>
+        `<option value="${t.id}">[${t.branch === "sci" ? "علمي" : "أدبي"} - و${t.unit}] ${t.ar}</option>`
+      ).join("");
+    }
+
+    function renderTopics() {
+      const branchFilter = document.getElementById("topicBranchFilter").value;
+      const q = (document.getElementById("topicSearch").value || "").trim().toLowerCase();
+      const grid = document.getElementById("topicsGrid");
+
+      const list = TOPICS.filter(t => {
+        const matchBranch = branchFilter === "all" || t.branch === branchFilter;
+        const matchQ = !q || t.en.toLowerCase().includes(q) || t.ar.includes(q) || String(t.unit) === q;
+        return matchBranch && matchQ;
+      });
+
+      grid.innerHTML = list.map(t => `
+        <div class="card">
+          <div>
+            <div class="topic-meta">${t.branch === "sci" ? "علمي" : "أدبي"} • الوحدة ${t.unit}${t.shared ? " (مشترك)" : ""}</div>
+            <div class="topic-en">${t.en}</div>
+            <div class="topic-ar">${t.ar}</div>
+          </div>
+          <div class="toolbar" style="margin:0;">
+            <button type="button" class="btn btn-primary" onclick="requestTopicMode('models', '${t.en.replace(/'/g, "\\'")}')">النماذج</button>
+            <button type="button" class="btn btn-ghost" onclick="requestTopicMode('ideas', '${t.en.replace(/'/g, "\\'")}')">الأفكار</button>
+            <button type="button" class="btn btn-ghost" onclick="openTopicVocab('${t.id}')">المفردات (30)</button>
+            <button type="button" class="btn btn-green" onclick="useTopicInGrader('${t.en.replace(/'/g, "\\'")}')">تصحيح</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openTopicVocab(topicId) {
+      document.getElementById("vocabTopicSelect").value = topicId;
+      document.getElementById("vocabQuizBox").style.display = "none";
+      switchTab("vocab");
+    }
+
+    function renderTopicVocab() {
+      const topicId = document.getElementById("vocabTopicSelect").value;
+      const q = (document.getElementById("vocabSearch").value || "").trim().toLowerCase();
+      const grid = document.getElementById("vocabGrid");
+      const words = TOPIC_VOCAB[topicId] || [];
+
+      const filtered = words.filter(w => !q || w[0].toLowerCase().includes(q) || w[1].includes(q));
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p>لا توجد نتائج مطابقة للبحث.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((w, idx) => `
+        <div class="vocab-card">
+          <div>
+            <div class="vocab-en">${idx + 1}. ${w[0]}</div>
+            <div class="vocab-ar">${w[1]}</div>
+          </div>
+          <div class="toolbar" style="margin:0;">
+            <button type="button" class="btn btn-ghost" onclick="playSpeech('${w[0].replace(/'/g, "\\'")}', false)">نطق</button>
+            <button type="button" class="btn btn-ghost" onclick="playSpeech('${w[0].replace(/'/g, "\\'")}', true)">بطيء</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function quickVocabTest() {
+      const topicId = document.getElementById("vocabTopicSelect").value;
+      const words = TOPIC_VOCAB[topicId] || [];
+      if (!words.length) return;
+      const item = words[Math.floor(Math.random() * words.length)];
+      const box = document.getElementById("vocabQuizBox");
+      box.style.display = "block";
+      box.textContent = `اختبار سريع:
+الكلمة: ${item[0]}
+المعنى: ${item[1]}`;
+    }
+
+    function useTopicInGrader(title) {
+      document.getElementById("essayTitle").value = title;
+      saveDraft();
+      switchTab("grader");
+    }
+
+    async function requestTopicMode(mode, title) {
+      const out = document.getElementById("topicsOutput");
+      out.textContent = mode === "models" ? "جاري توليد النماذج..." : "جاري توليد الأفكار...";
+      out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode,
+            stream: currentBranch,
+            branch: currentBranch === "arts" ? "أدبي" : "علمي",
+            title
+          })
+        });
+        const data = await res.json();
+        out.textContent = data.result || data.error || "لا يوجد رد من السيرفر.";
+      } catch (err) {
+        out.textContent = "خطأ في الاتصال: " + err.message;
+      }
+    }
+
+    async function handleImageUpload(file) {
+      if (!file) return;
+      const statusEl = document.getElementById("ocrStatus");
+      const textarea = document.getElementById("essayText");
+      if (typeof Tesseract === "undefined") {
+        statusEl.textContent = "أداة قراءة الصور غير متاحة، اكتب النص يدوياً.";
+        return;
+      }
+      try {
+        statusEl.textContent = "جاري قراءة الصورة... 0%";
+        const { data } = await Tesseract.recognize(file, "eng", {
+          logger: (m) => {
+            if (m.status === "recognizing text" && typeof m.progress === "number") {
+              statusEl.textContent = `جاري قراءة الصورة... ${Math.round(m.progress * 100)}%`;
+            }
+          }
+        });
+        const text = (data?.text || "").replace(/\r\n/g, "\n").replace(/[ \t]+/g, " ").trim();
+        if (text) {
+          textarea.value = text;
+          saveDraft();
+          statusEl.textContent = "تم استخراج النص بنجاح. راجعه ثم اضغط تصحيح.";
+        } else {
+          statusEl.textContent = "لم يظهر نص واضح في الصورة.";
+        }
+      } catch (e) {
+        statusEl.textContent = "تعذر قراءة الصورة.";
+      }
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem("younes_bac_draft", JSON.stringify({
+          branch: currentBranch,
+          title: document.getElementById("essayTitle").value,
+          essay: document.getElementById("essayText").value
+        }));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem("younes_bac_draft");
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.branch) setBranch(d.branch);
+        if (d.title) document.getElementById("essayTitle").value = d.title;
+        if (d.essay) document.getElementById("essayText").value = d.essay;
+      } catch (e) {}
+    }
+
+    function clearDraft() {
+      document.getElementById("essayTitle").value = "";
+      document.getElementById("essayText").value = "";
+      document.getElementById("ocrStatus").textContent = "";
+      try { localStorage.removeItem("younes_bac_draft"); } catch (e) {}
+    }
+
+    async function submitGrade() {
+      const title = (document.getElementById("essayTitle").value || "General Topic").trim();
+      const essay = (document.getElementById("essayText").value || "").trim();
+      const out = document.getElementById("graderResult");
+      if (!essay) {
+        out.textContent = "اكتب النص أو اقرأه من صورة أولاً.";
+        return;
+      }
+      out.textContent = "جاري التصحيح...";
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "grade",
+            stream: currentBranch,
+            branch: currentBranch === "arts" ? "أدبي" : "علمي",
+            title,
+            essay
+          })
+        });
+        const data = await res.json();
+        out.textContent = data.result || data.error || "لا يوجد رد من السيرفر.";
+      } catch (err) {
+        out.textContent = "خطأ في الاتصال: " + err.message;
+      }
+    }
+
+    populateVocabSelect();
+    loadDraft();
+    renderTopics();
+  </script>
+</body>
+</html>
